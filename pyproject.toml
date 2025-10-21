@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ios-code-helper"
+version = "1.0.0"
+description = "A set of CLI tools including pod_switcher and clone_helper"
+readme = "README.md"
+requires-python = ">=3.8"
+
+authors = [
+    { name = "Jocer", email = "jiguanhu@bilibili.com" }
+]
+
+license = {text = "MIT"}
+
+dependencies = [
+    "requests",
+    "colorama",
+    "tqdm",
+    "rich",
+    "json5",
+    "packaging",
+    "PyYAML"
+]
+
+[project.scripts]
+pod_switcher = "pod_switcher.__main__:main"
+clone_helper = "clone_helper.__main__:main"
+
+[tool.setuptools]
+packages = ["pod_switcher", "clone_helper"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+pod_switcher = ["config/*.json"]

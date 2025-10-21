@@ -1,0 +1,50 @@
+/* 自动翻转配置说明
+
+该 JSON 文件用于控制 pod 切换工具中的“翻转”操作，即在本地引用、本地缓存引用、远程分支/tag/commit 依赖、发布版本之间自动转换。
+
+结构如下：
+
+{
+  "local": [ string... ],
+  "remote": [ { name, use_local_original_cache?, params? }... ],
+  "release": [ { name, use_local_original_cache?, version }... ]
+}
+
+各字段含义如下：
+
+1. local: 
+   - 需要被翻转为本地依赖的pod列表，本地依赖的前提是脚本运行参数`--local-pods-root`路径下必须包含该pod，按需填写。
+   - 若`--local-pods-root`路径下存在该pod，`--podfile-path`中对应pod的依赖方式将被替换为：`pod 'xxx', :path => '/your/local/path'`
+   - 每个对象包含字段：
+    - name: Pod 名称
+    - use_local_original_cache (bool): 是否应用本地pod仓库的缓存
+    - params: 指定远程参数（branch/tag/commit 任一，优先级为 tag > branch > commit）
+
+2. remote: 
+   - 需要被翻转为远程branch/tag/commit 的 Pod
+   - 每个对象包含字段：
+     - name: Pod 名称
+     - use_local_original_cache (bool): 是否应用本地pod仓库的缓存
+       - true：将直接解析本地对应pod仓库下的branch、git地址等信息
+       - false：将应用params中的配置信息
+     - params: 指定远程参数（branch/tag/commit 任一，优先级为 tag > branch > commit）
+
+3. release:
+   - 表示需要切换为远程稳定发布版本（即 CocoaPods 上发布的版本）
+   - 每个对象包含字段：
+     - name: Pod 名称
+     - use_local_original_cache (bool): 是否应用本地pod仓库的缓存
+       - true：将直接应用原始`--podfile-path`中对应pod的version，忽略该配置下的version字段
+       - false：直接使用该配置下的version字段
+     - version: 指定的版本号，若`use_local_original_cache`为false则必填，否则可不填
+
+注意事项：
+- 该文件用于控制哪些 pod 进行切换，未在其中列出的 pod 默认不进行替换。
+- 同一 pod 不应同时出现在多个列表中，否则行为未定义。
+- 所有键值字段区分大小写。
+*/
+{
+  "local": [],
+  "remote": [],
+  "release": []
+}

@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PodSwitcher",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/pod_switcher/__main__.py",
+      "console": "integratedTerminal",
+      "args": [
+
+      ]
+    },
+    {
+      "name": "Clone GitLab Group",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/clone_helper/__main__.py",
+      "args": [
+        
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run Current Python File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+group_repo_analysis/
+pod_switcher/cache/
+pod_switcher/config/profiles/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+log.txt

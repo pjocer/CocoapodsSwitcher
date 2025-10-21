@@ -1,0 +1,7 @@
+requests
+colorama
+tqdm
+rich
+json5
+packaging
+PyYAML
